@@ -17,7 +17,7 @@ static void stl_process_triangle(
 
 int main(int argc, char** argv)
 {
-    if (argc > 0) {
+    if (argc > 1) {
         const char* filepath = argv[1];
         gmio_stl_mesh_creator_t mesh_creator = { 0 };
         int error = GMIO_ERROR_OK;
