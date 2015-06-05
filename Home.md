@@ -12,4 +12,4 @@ Note that Visual C++ does not support strict C90 mode.
 * `-DBUILD_WITH_LIBSTL` (default: ON)
 Enables the libstl module to be built in gmio. The libstl module provides I/O functions for the STL(STereoLithography) file format.
 
-Although use of CMake is encouraged, other build systems can be easily used. Just take care to create a `config.h` header within the gmio_core folder (see `gmio_core/config.h.cmake` for the definitions to set).
+Although use of CMake is encouraged, other build systems can be easily used. Just take care to create a `config.h` header within the gmio_core folder (see `gmio_core/config.h.cmake` for the definitions to be set).
