@@ -14,7 +14,8 @@ Enables the libstl module to be built in gmio. The libstl module provides I/O fu
 
 An example of cmake invokation to configure building of gmio with default values for main options :
 ~~~~~~~~~~~~~
-    cmake /opt/lib/gmio  -DCMAKE_BUILD_TYPE=Release  -DCMAKE_INSTALL_PREFIX=/opt/build/gmio
+    cmake /opt/lib/gmio  -DCMAKE_BUILD_TYPE=Release
+                         -DCMAKE_INSTALL_PREFIX=/opt/build/gmio
 ~~~~~~~~~~~~~
 
 If you chose "makefiles" CMake generator (as in the example above), once configured, then type:
