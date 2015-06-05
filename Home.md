@@ -13,3 +13,13 @@ Note that Visual C++ does not support strict C90 mode.
 Enables the libstl module to be built in gmio. The libstl module provides I/O functions for the STL(STereoLithography) file format.
 
 Although use of CMake is encouraged, other build systems can be easily used. Just take care to create a `config.h` header within the gmio_core folder (see `gmio_core/config.h.cmake` for the definitions to be set).
+
+# Run unit tests
+
+After having successfully built gmio, you should run unit tests to see if gmio works fine (especially if you plan to use it on specific configurations, compilers, OS, ...).  
+To run unit tests, just type `(n)make check`  
+This will produce text output for each test, if everything goes fine, then you should see some last lines like :
+    100% tests passed, 0 tests failed out of X
+    Total Test time (real) =   ...
+
+
