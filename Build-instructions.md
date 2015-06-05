@@ -25,7 +25,7 @@ If you chose "makefiles" CMake generator (as in the example above), once configu
     (n)make install
 ~~~~~~~~~~~~~
 
-Although use of CMake is encouraged, other build systems can be easily used. Just take care to create a `config.h` header within the gmio_core folder (see `gmio_core/config.h.cmake` for the definitions to be set).
+Although use of CMake is encouraged, it can be easily replaced by other build systems. Just take care to create a `config.h` header within the gmio_core folder (see `gmio_core/config.h.cmake` for the definitions to be set).
 
 # Run unit tests
 
