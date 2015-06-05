@@ -18,7 +18,7 @@ Although use of CMake is encouraged, other build systems can be easily used. Jus
 
 After having successfully built gmio, you should run unit tests to see if gmio works fine (especially if you plan to use it on specific configurations, compilers, OS, ...).  
 To run unit tests, just type `(n)make check`  
-This will produce text output for each test, if everything goes fine, then you should see some last lines like :
+This will produce text output for each test, if everything goes fine, then you should see some last lines like :  
     100% tests passed, 0 tests failed out of X
     Total Test time (real) =   ...
 
