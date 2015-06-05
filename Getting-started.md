@@ -7,7 +7,7 @@
 static void stl_process_triangle(
         void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
 {
-    /*  This is a callback procedure, called sequentially for each triangle in
+    /*  This is a callback procedure, invoked sequentially for each triangle in
      *  the STL mesh
      *  "cookie" is the user-provided data attached to gmio_stl_mesh_creator
      *  Just do something with the "triangle" passed in, eg add to your own mesh
