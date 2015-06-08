@@ -55,4 +55,33 @@ int main(int argc, char** argv)
     }
     return 0;
 }
+
+
+/* Callback procedure invoked when a mesh(solid) is going to be read 
+ * from ascii STL contents */
+static void my_stl_ascii_begin_solid(
+        void* cookie, size_t stream_size, const char* solid_name)
+{
+}
+
+/* Callback procedure invoked when a mesh(solid) is going to be read 
+ * from binary STL contents */
+static void my_stl_binary_begin_solid(
+            void* cookie, uint32_t tri_count, const gmio_stlb_header_t* header)
+{
+}
+
+/* Callback procedure invoked sequentially for each triangle in the STL mesh
+ * Just do something with the "triangle" passed in, eg add to your own mesh
+ * structure object */
+static void my_stl_process_triangle(
+        void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
+{
+    my_stl_mesh_t* my_mesh = (my_stl_mesh_t*)cookie;
+}
+
+/* Callback procedure invoked at the end of the STL mesh read */
+void my_stl_end_solid(void* cookie)
+{
+}
 ~~~~~~~~~~~~~
