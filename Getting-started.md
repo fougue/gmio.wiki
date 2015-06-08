@@ -39,9 +39,9 @@ int main(int argc, char** argv)
         /* Initialize the callback object */
         /* -- The cookie object, to be passed to callbacks in mesh_creator */
         mesh_creator.cookie = &my_mesh;
-        /* -- Function called when a mesh(solid) is going to be read from ascii STL contents */
+        /* -- Functions called when a mesh(solid) is going to be read from
+         * -- ascii or binary STL contents */
         mesh_creator.ascii_begin_solid_func = &my_stl_ascii_begin_solid;
-        /* -- Function called when a mesh(solid) is going to be read from binary STL contents */
         mesh_creator.binary_begin_solid_func = &my_stl_binary_begin_solid;
         /* -- Function called sequentially for each triangle in the STL mesh */
         mesh_creator.add_triangle_func = &my_stl_process_triangle;
