@@ -71,7 +71,7 @@ int main(int argc, char** argv)
          * Note: no progress report here, so the task_iface arg is NULL */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
         if (error != GMIO_ERROR_OK)
-            fprintf(stderr, "GeomIO error: 0x%X\n", error);
+            fprintf(stderr, "gmio error: 0x%X\n", error);
     }
     return 0;
 }
