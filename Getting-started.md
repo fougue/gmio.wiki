@@ -1,7 +1,7 @@
 # STL read/write using the the high-level API
 
 The "high-level" API is intended for the straightforward case: read/write a STL file with stdio.
-The STL file path is given by through the common `const char*` ie null-terminated C string.
+The STL file path is given through the common `const char*` ie null-terminated C string.
 Behind the scene the high-level API creates a gmio_transfer_t object fitted for the I/O operation to be executed.
 
 ## Read a STL file
