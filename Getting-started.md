@@ -24,14 +24,14 @@ typedef struct my_stl_mesh
 
 /* Callback procedure invoked when a mesh(solid) is going to be read 
  * from ascii STL contents */
-static void stl_ascii_begin_solid(
+static void my_stl_ascii_begin_solid(
         void* cookie, size_t stream_size, const char* solid_name)
 {
 }
 
 /* Callback procedure invoked when a mesh(solid) is going to be read 
  * from binary STL contents */
-static void stl_binary_begin_solid(
+static void my_stl_binary_begin_solid(
             void* cookie, uint32_t tri_count, const gmio_stlb_header_t* header)
 {
 }
@@ -39,14 +39,14 @@ static void stl_binary_begin_solid(
 /* Callback procedure invoked sequentially for each triangle in the STL mesh
  * Just do something with the "triangle" passed in, eg add to your own mesh
  * structure object */
-static void stl_process_triangle(
+static void my_stl_process_triangle(
         void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
 {
     my_stl_mesh_t* my_mesh = (my_stl_mesh_t*)cookie;
 }
 
 /* Callback procedure invoked at the end of the STL mesh read */
-void stl_end_solid(void* cookie)
+void my_stl_end_solid(void* cookie)
 {
 }
 
@@ -64,9 +64,10 @@ int main(int argc, char** argv)
 
         /* Initialize the callback object */
         mesh_creator.cookie = &my_mesh;
-        mesh_creator.ascii_begin_solid_func = &stl_ascii_begin_solid;
-        mesh_creator.binary_begin_solid_func = &stl_binary_begin_solid;
-        mesh_creator.add_triangle_func = &stl_process_triangle;
+        mesh_creator.ascii_begin_solid_func = &my_stl_ascii_begin_solid;
+        mesh_creator.binary_begin_solid_func = &my_stl_binary_begin_solid;
+        mesh_creator.add_triangle_func = &my_stl_process_triangle;
+        mesh_creator.end_solid_func = &my_stl_end_solid;
         /* Read !
          * Note: no progress report here, so the task_iface arg is NULL */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
