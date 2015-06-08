@@ -10,6 +10,7 @@ Just give the STL filepath and an initialized `gmio_mesh_creator_t` object to `g
 The `gmio_mesh_creator_t` object holds pointers to the callback functions invoked during the read operation.
 These callbacks functions creates the final mesh object.
 
+Here is a complete example:
 ~~~~~~~~~~~~~{.c}
 #include <gmio_core/error.h>
 #include <gmio_stl/stl_io.h>
@@ -42,6 +43,11 @@ static void stl_process_triangle(
         void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
 {
     my_stl_mesh_t* my_mesh = (my_stl_mesh_t*)cookie;
+}
+
+/* Callback procedure invoked at the end of the STL mesh read */
+void stl_end_solid(void* cookie)
+{
 }
 
 int main(int argc, char** argv)
