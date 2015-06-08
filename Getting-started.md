@@ -37,15 +37,21 @@ static void stl_process_triangle(
 int main(int argc, char** argv)
 {
     if (argc > 1) {
+        /* Path to the STL file */
         const char* filepath = argv[1];
-        gmio_stl_mesh_creator_t mesh_creator = { 0 };
-        int error = GMIO_ERROR_OK;
+        /* User-defined mesh object, to be constructed */
         my_stl_mesh_t my_mesh = { 0 };
+        /* Object holding the callbacks invoked during read operation */
+        gmio_stl_mesh_creator_t mesh_creator = { 0 };
+        /* Will hold the result of the read operation */
+        int error = GMIO_ERROR_OK;
 
+        /* Initialize the callback object */
         mesh_creator.cookie = &my_mesh;
         mesh_creator.ascii_begin_solid_func = &stl_ascii_begin_solid;
         mesh_creator.binary_begin_solid_func = &stl_binary_begin_solid;
         mesh_creator.add_triangle_func = &stl_process_triangle;
+        /* Read ! */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
         if (error != GMIO_ERROR_OK)
             fprintf(stderr, "GeomIO error: 0x%X\n", error);
