@@ -1,4 +1,14 @@
-# Read a STL file using high-level API
+# STL read/write using the the high-level API
+
+The "high-level" API is intended for the straightforward case: read/write a STL file with stdio.
+The STL file path is given by through the common `const char*` ie null-terminated C string.
+Behind the scene the high-level API creates a gmio_transfer_t object fitted for the I/O operation to be executed.
+
+## Read a STL file
+
+Just give the STL filepath and an initialized gmio_mesh_creator_t object to gmio_stl_read_file().
+The gmio_mesh_creator_t object holds pointers to the callback functions invoked during the read operation.
+These callbacks functions creates the final mesh object.
 
 ~~~~~~~~~~~~~{.c}
 #include <gmio_core/error.h>
@@ -51,7 +61,8 @@ int main(int argc, char** argv)
         mesh_creator.ascii_begin_solid_func = &stl_ascii_begin_solid;
         mesh_creator.binary_begin_solid_func = &stl_binary_begin_solid;
         mesh_creator.add_triangle_func = &stl_process_triangle;
-        /* Read ! */
+        /* Read !
+         * Note: no progress report here, so the task_iface arg is NULL */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
         if (error != GMIO_ERROR_OK)
             fprintf(stderr, "GeomIO error: 0x%X\n", error);
