@@ -12,8 +12,7 @@ typedef struct my_stl_mesh
 } my_stl_mesh_t;
 
 /* Callback procedure invoked when a mesh(solid) is going to be read 
- * from ascii STL contents
- */
+ * from ascii STL contents */
 static void stl_ascii_begin_solid(
         void* cookie, size_t stream_size, const char* solid_name)
 {
