@@ -37,7 +37,7 @@ int main(int argc, char** argv)
         int error = GMIO_ERROR_OK;
 
         /* Initialize the callback object */
-        /* -- The cookie object, to be passed to each callback in mesh_creator */
+        /* -- The cookie object, to be passed to callbacks in mesh_creator */
         mesh_creator.cookie = &my_mesh;
         /* -- Function called when a mesh(solid) is going to be read from ascii STL contents */
         mesh_creator.ascii_begin_solid_func = &my_stl_ascii_begin_solid;
