@@ -120,5 +120,5 @@ int main(int argc, char** argv)
 
 The low-level API gives full control of the I/O operation through a `gmio_transfer_t` object that aggregates a stream and a buffer.
 The stream can operate on any I/O device, provided the developer sets the right callbacks. gmio comes with builtin support of stdio `FILE*` but is virtually compatible with any library (eg. Qt streams in gmio_support).  
-The buffer is used to obtain fast I/O operations : contents is read/written by chunks of size that fits in the buffer. The `gmio_buffer_t` object can bind to stack or heap allocated memory (heap allocated by default) so it can scale to any requirement.
+The buffer is used to obtain fast I/O operations : contents is read/written by chunks of size that fits in the buffer. The `gmio_buffer_t` object can bind to stack or heap allocated memory so it can scale to any requirement.
 
