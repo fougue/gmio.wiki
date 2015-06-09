@@ -98,7 +98,7 @@ int main(int argc, char** argv)
         /* Initialize the interface object */
         /* -- The cookie object, to be passed to the callback of gmio_stl_mesh */
         mesh.cookie = &my_mesh;
-        /* -- Cont of triangles in the mesh */
+        /* -- Count of triangles in the mesh */
         mesh.triangle_count = /* my_mesh.<triangle_count> */;
         /* -- Pointer on a function that retrieves a triangle from the mesh */
         mesh.get_triangle_func = &my_stl_get_triangle;
