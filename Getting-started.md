@@ -15,8 +15,7 @@ Here is a complete example:
 #include <gmio_core/error.h>
 #include <gmio_stl/stl_io.h>
 
-/* This is a user-defined structure, to be passed as a "cookie" to
- * gmio_stl_mesh_creator */
+/* User-defined structure, to be passed as a "cookie" to gmio_stl_mesh_creator */
 typedef struct my_stl_mesh
 {
     /* Mesh data here ... */
@@ -93,6 +92,17 @@ The `gmio_stl_mesh_t` object defines the interface to access to the underlying u
 
 Here is a complete example:
 ~~~~~~~~~~~~~{.c}
+#include <gmio_core/error.h>
+#include <gmio_stl/stl_io.h>
+
+/* User-defined structure, to be passed as a "cookie" to gmio_stl_mesh */
+typedef struct my_stl_mesh
+{
+    /* Mesh data here ... */
+} my_stl_mesh_t;
+
+/* Define callback gmio_stl_mesh_t::get_triangle_func here ... */
+
 int main(int argc, char** argv)
 {
     if (argc > 1) {
