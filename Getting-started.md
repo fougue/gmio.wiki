@@ -1,4 +1,4 @@
-# STL read/write using the the high-level API
+# STL read/write using the high-level API
 
 The "high-level" API is intended for the straightforward case: read/write a STL file with stdio.
 The STL file path is given through the common `const char*` ie null-terminated C string.
