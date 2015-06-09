@@ -6,8 +6,8 @@ Behind the scene the high-level API creates a `gmio_transfer_t` object fitted fo
 
 ## Read a STL file
 
-Just give the STL filepath and an initialized `gmio_mesh_creator_t` object to `gmio_stl_read_file()`.
-The `gmio_mesh_creator_t` object holds pointers to the callback functions invoked during the read operation.
+Just give the STL filepath and an initialized `gmio_stl_mesh_creator_t` object to `gmio_stl_read_file()`.
+The `gmio_stl_mesh_creator_t` object holds pointers to the callback functions invoked during the read operation.
 These callbacks functions creates the final mesh object.
 
 Here is a complete example:
@@ -83,5 +83,44 @@ static void my_stl_process_triangle(
 /* Callback procedure invoked at the end of the STL mesh read */
 void my_stl_end_solid(void* cookie)
 {
+}
+~~~~~~~~~~~~~
+
+## Write a STL file
+
+Just give the STL filepath and an initialized `gmio_stl_mesh_t` object to `gmio_stl_write_file()`.
+The `gmio_stl_mesh_t` object defines the interface to access to the underlying user mesh.
+
+Here is a complete example:
+~~~~~~~~~~~~~{.c}
+int main(int argc, char** argv)
+{
+    if (argc > 1) {
+        /* Path to the STL file */
+        const char* filepath = argv[1];
+        /* User-defined mesh object */
+        my_stl_mesh_t my_mesh = { 0 };
+        /* Interface object over 'my_mesh' */
+        gmio_stl_mesh_t mesh = { 0 };
+        /* Will hold the result of the write operation */
+        int error = GMIO_ERROR_OK;
+
+        /* Initialize the interface object */
+        /* -- The cookie object, to be passed to callbacks of gmio_mesh_creator */
+        mesh.cookie = &my_mesh;
+        /* -- Cont of triangles in the mesh */
+        mesh.triangle_count = /* my_mesh.<triangle_count> */;
+        /* -- Pointer on a function that retrieves a triangle from the mesh */
+        mesh.get_triangle_func = &my_stl_get_triangle;
+        /* Write !
+         * Notes:
+         *     - Generate STL binary little-endian -> GMIO_STL_FORMAT_BINARY_LE
+         *     - no progress report here, so the 'task_iface' arg is NULL
+         *     - no use of options(take defaults), so the 'options' arg is NULL */
+        error = gmio_stl_write_file(GMIO_STL_FORMAT_BINARY_LE, filepath, &mesh, NULL, NULL);
+        if (error != GMIO_ERROR_OK)
+            fprintf(stderr, "gmio error: 0x%X\n", error);
+    }
+    return 0;
 }
 ~~~~~~~~~~~~~
