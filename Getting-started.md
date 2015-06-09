@@ -48,7 +48,7 @@ int main(int argc, char** argv)
         /* -- Function called at the end of the STL mesh read */
         mesh_creator.end_solid_func = &my_stl_end_solid;
         /* Read !
-         * Note: no progress report here, so the task_iface arg is NULL */
+         * Note: no progress report, so the 'task_iface' arg is NULL */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
         if (error != GMIO_ERROR_OK)
             fprintf(stderr, "gmio error: 0x%X\n", error);
@@ -114,10 +114,11 @@ int main(int argc, char** argv)
         mesh.get_triangle_func = &my_stl_get_triangle;
         /* Write !
          * Notes:
-         *     - Generate STL binary little-endian -> GMIO_STL_FORMAT_BINARY_LE
-         *     - no progress report here, so the 'task_iface' arg is NULL
+         *     - STL binary little-endian -> GMIO_STL_FORMAT_BINARY_LE
+         *     - no progress report, so the 'task_iface' arg is NULL
          *     - no use of options(take defaults), so the 'options' arg is NULL */
-        error = gmio_stl_write_file(GMIO_STL_FORMAT_BINARY_LE, filepath, &mesh, NULL, NULL);
+        error = gmio_stl_write_file(
+                    GMIO_STL_FORMAT_BINARY_LE, filepath, &mesh, NULL, NULL);
         if (error != GMIO_ERROR_OK)
             fprintf(stderr, "gmio error: 0x%X\n", error);
     }
