@@ -76,7 +76,7 @@ typedef struct my_stl_mesh
 
 /* Callback procedure invoked sequentially for each triangle in the STL mesh
  * Just transfer the triangle of index 'tri_id' into 'triangle' */
-void my_stl_get_triangle(
+static void my_stl_get_triangle(
             const void* cookie, uint32_t tri_id, gmio_stl_triangle_t* triangle)
 {
     const my_stl_mesh_t* my_mesh = (const my_stl_mesh_t*)cookie;
