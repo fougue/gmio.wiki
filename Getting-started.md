@@ -21,7 +21,15 @@ typedef struct my_stl_mesh
     /* Mesh data here ... */
 } my_stl_mesh_t;
 
-/* Define callbacks here ... */
+/* Callback procedure invoked sequentially for each triangle in the STL mesh
+ * Just do something with the "triangle" passed in, eg add to your own mesh
+ * structure object */
+static void my_stl_process_triangle(
+        void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
+{
+    my_stl_mesh_t* my_mesh = (my_stl_mesh_t*)cookie;
+    /* ... */
+}
 
 int main(int argc, char** argv)
 {
@@ -36,16 +44,10 @@ int main(int argc, char** argv)
         int error = GMIO_ERROR_OK;
 
         /* Initialize the callback object */
-        /* -- The cookie object, to be passed to callbacks of gmio_mesh_creator */
+        /* -- The cookie object, to be passed to callbacks of gmio_stl_mesh_creator */
         mesh_creator.cookie = &my_mesh;
-        /* -- Functions called when a mesh(solid) is going to be read from
-         * -- ascii or binary STL contents */
-        mesh_creator.ascii_begin_solid_func = &my_stl_ascii_begin_solid;
-        mesh_creator.binary_begin_solid_func = &my_stl_binary_begin_solid;
         /* -- Function called sequentially for each triangle in the STL mesh */
         mesh_creator.add_triangle_func = &my_stl_process_triangle;
-        /* -- Function called at the end of the STL mesh read */
-        mesh_creator.end_solid_func = &my_stl_end_solid;
         /* Read !
          * Note: no progress report, so the 'task_iface' arg is NULL */
         error = gmio_stl_read_file(filepath, &mesh_creator, NULL);
@@ -53,35 +55,6 @@ int main(int argc, char** argv)
             fprintf(stderr, "gmio error: 0x%X\n", error);
     }
     return 0;
-}
-
-
-/* Callback procedure invoked when a mesh(solid) is going to be read 
- * from ascii STL contents */
-static void my_stl_ascii_begin_solid(
-        void* cookie, size_t stream_size, const char* solid_name)
-{
-}
-
-/* Callback procedure invoked when a mesh(solid) is going to be read 
- * from binary STL contents */
-static void my_stl_binary_begin_solid(
-            void* cookie, uint32_t tri_count, const gmio_stlb_header_t* header)
-{
-}
-
-/* Callback procedure invoked sequentially for each triangle in the STL mesh
- * Just do something with the "triangle" passed in, eg add to your own mesh
- * structure object */
-static void my_stl_process_triangle(
-        void* cookie, uint32_t triangle_id, const gmio_stl_triangle_t* triangle)
-{
-    my_stl_mesh_t* my_mesh = (my_stl_mesh_t*)cookie;
-}
-
-/* Callback procedure invoked at the end of the STL mesh read */
-void my_stl_end_solid(void* cookie)
-{
 }
 ~~~~~~~~~~~~~
 
@@ -101,7 +74,14 @@ typedef struct my_stl_mesh
     /* Mesh data here ... */
 } my_stl_mesh_t;
 
-/* Define callback gmio_stl_mesh_t::get_triangle_func here ... */
+/* Callback procedure invoked sequentially for each triangle in the STL mesh
+ * Just transfer the triangle of index 'tri_id' into 'triangle' */
+void my_stl_get_triangle(
+            const void* cookie, uint32_t tri_id, gmio_stl_triangle_t* triangle)
+{
+    const my_stl_mesh_t* my_mesh = (const my_stl_mesh_t*)cookie;
+    *triangle = /* Example : my_mesh->triangles[tri_id] */;
+}
 
 int main(int argc, char** argv)
 {
@@ -116,7 +96,7 @@ int main(int argc, char** argv)
         int error = GMIO_ERROR_OK;
 
         /* Initialize the interface object */
-        /* -- The cookie object, to be passed to callbacks of gmio_mesh_creator */
+        /* -- The cookie object, to be passed to the callback of gmio_stl_mesh */
         mesh.cookie = &my_mesh;
         /* -- Cont of triangles in the mesh */
         mesh.triangle_count = /* my_mesh.<triangle_count> */;
