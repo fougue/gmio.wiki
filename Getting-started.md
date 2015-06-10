@@ -147,7 +147,7 @@ int main(int argc, char** argv)
         /* Open the file */
         file = fopen(filepath, "rb");
         if (file == NULL) {
-            perror(stderr, "fopen() error:");
+            perror("fopen() error:");
             return -1;
         }
         /* Initialize the transfer object */
