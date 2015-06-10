@@ -120,4 +120,55 @@ int main(int argc, char** argv)
 
 The low-level API gives full control of the I/O operation through a `gmio_transfer_t` object that aggregates a stream and a buffer.
 The stream can operate on any I/O device, provided the developer sets the right callbacks. gmio comes with builtin support of stdio `FILE*` but is not limited too and virtually compatible with any library (eg. Qt streams in gmio_support).  
-The buffer is used to obtain fast I/O operations : contents is read/written by chunks of size that fits in the buffer. The `gmio_buffer_t` object can bind to any addressable memory(eg. stack or heap allocated) so it can scale to any requirement.
+The buffer is used to obtain fast I/O operations : contents is read/written by chunks of size that fits in the buffer. The `gmio_buffer_t` object can be bound to any addressable memory(eg. stack or heap allocated) so it scales to any requirement.
+
+~~~~~~~~~~~~~{.c}
+#include <gmio_core/error.h>
+#include <gmio_stl/stl_io.h>
+
+int main(int argc, char** argv)
+{
+    if (argc > 1) {
+        /* Path to the STL file */
+        const char* filepath = argv[1];
+        /* An stdio stream object */
+        FILE* file = NULL;
+        /* Stack-allocated memory to be used for I/O buffering */
+        uint8_t buffmem[128 * 1024]; /* 128KB */
+        /* Aggregates the stream and buffer for I/O */
+        gmio_transfer_t transfer = { 0 };
+        /* User-defined mesh object */
+        my_stl_mesh_t my_mesh = { 0 };
+        /* Interface object over 'my_mesh' */
+        gmio_stl_mesh_t mesh = { 0 };
+        /* Will hold the result of the write operation */
+        int error = GMIO_ERROR_OK;
+
+        /* Open the file */
+        file = fopen(filepath, "rb");
+        if (file == NULL) {
+            perror(stderr, "fopen() error:");
+            return -1;
+        }
+        /* Initialize transfer object */
+        transfer.stream = gmio_stream_stdio(file);
+        transfer.buffer = gmio_buffer(&buffmem[0], sizeof(buffmem), NULL);
+        /* Initialize the interface object */
+        mesh.cookie = &my_mesh;
+        mesh.triangle_count = /* my_mesh.<triangle_count> */;
+        mesh.get_triangle_func = &my_stl_get_triangle;
+
+        /* Write !
+         * Note: no use of options(take defaults), so the 'options' arg is NULL
+         */
+        error = gmio_stl_write(
+                    GMIO_STL_FORMAT_BINARY_LE, &transfer, &mesh, NULL);
+        fclose(file);
+        if (error != GMIO_ERROR_OK) {
+            fprintf(stderr, "gmio error: 0x%X\n", error);
+            return error;
+        }
+    }
+    return 0;
+}
+~~~~~~~~~~~~~
