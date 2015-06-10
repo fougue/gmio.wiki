@@ -134,7 +134,7 @@ int main(int argc, char** argv)
         /* An stdio stream object */
         FILE* file = NULL;
         /* Stack-allocated memory to be used for I/O buffering */
-        uint8_t buffmem[128 * 1024]; /* 128KB */
+        uint8_t buffmem[64 * 1024]; /* 64KB */
         /* Aggregates the stream and buffer for I/O */
         gmio_transfer_t transfer = { 0 };
         /* User-defined mesh object */
