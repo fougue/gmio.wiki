@@ -1,7 +1,7 @@
 # Using CMake
 
 gmio build system is CMake (>= v2.8).
-Supported compilers are GCC, Clang and Visual C++.
+Tested compilers are GCC, MinGW and Visual C++. Although not tested Clang should be supported too.
 
 The CMake configuration (through cmake-gui for example) has several options :
 * `-DBUILD_SHARED_LIBS` (default: OFF)  
