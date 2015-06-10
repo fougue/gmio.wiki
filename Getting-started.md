@@ -95,7 +95,7 @@ int main(int argc, char** argv)
         /* Will hold the result of the write operation */
         int error = GMIO_ERROR_OK;
 
-        /* Initialize the interface object */
+        /* Initialize the mesh interface object */
         /* -- The cookie object, to be passed to the callback of gmio_stl_mesh */
         mesh.cookie = &my_mesh;
         /* -- Count of triangles in the mesh */
@@ -153,7 +153,7 @@ int main(int argc, char** argv)
         /* Initialize transfer object */
         transfer.stream = gmio_stream_stdio(file);
         transfer.buffer = gmio_buffer(&buffmem[0], sizeof(buffmem), NULL);
-        /* Initialize the interface object */
+        /* Initialize the mesh interface object */
         mesh.cookie = &my_mesh;
         mesh.triangle_count = /* my_mesh.<triangle_count> */;
         mesh.get_triangle_func = &my_stl_get_triangle;
