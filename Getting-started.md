@@ -150,7 +150,7 @@ int main(int argc, char** argv)
             perror(stderr, "fopen() error:");
             return -1;
         }
-        /* Initialize transfer object */
+        /* Initialize the transfer object */
         transfer.stream = gmio_stream_stdio(file);
         transfer.buffer = gmio_buffer(&buffmem[0], sizeof(buffmem), NULL);
         /* Initialize the mesh interface object */
