@@ -1,5 +1,6 @@
 # v0.4
 * Renamings(improve API consistency) :  
+
        Current                           |  New
      ------------------------------------|-----------------------------------------
       `gmio_stl_infos_get()`             | `gmio_stl_infos_probe()`
