@@ -1,9 +1,9 @@
 [Getting started](https://github.com/fougue/gmio/wiki/Getting-started)
 
 **v0.3**  
-1. [Introduction](https://github.com/fougue/gmio/wiki/v0.3_Introduction)
-2. [Build instructions](https://github.com/fougue/gmio/wiki/v0.3_Build-instructions)
-3. [Benchmarks](https://github.com/fougue/gmio/wiki/v0.3_Benchmarks)
+1. [Introduction](https://github.com/fougue/gmio/wiki/v0.3-Introduction)
+2. [Build instructions](https://github.com/fougue/gmio/wiki/v0.3-Build-instructions)
+3. [Benchmarks](https://github.com/fougue/gmio/wiki/v0.3-Benchmarks)
 
 **v0.4**  
 1. Introduction
