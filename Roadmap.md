@@ -1,3 +1,6 @@
+# v0.5
+* **3MF** : Add file format support(export only)
+
 # v0.4
 * **STL** : renamings(improve API consistency) :  
 
