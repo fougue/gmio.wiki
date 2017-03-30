@@ -6,7 +6,7 @@
 3. [Benchmarks](https://github.com/fougue/gmio/wiki/v0.3-Benchmarks)
 
 **v0.4**  
-1. Introduction
+1. [Introduction](https://github.com/fougue/gmio/wiki/v0.4-Introduction)
 2. Build instructions
 3. Benchmarks
 
