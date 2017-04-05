@@ -3,7 +3,7 @@
 **v0.4**  
 1. [Supported formats](https://github.com/fougue/gmio/wiki/v0.4-Supported-formats)
 2. [Build instructions](https://github.com/fougue/gmio/wiki/v0.4-Build-instructions)
-3. [Benchmarks](https://github.com/fougue/gmio/wiki/v0.3-Benchmarks)
+3. [Benchmarks](https://github.com/fougue/gmio/wiki/v0.4-Benchmarks)
 
 **v0.3**  
 1. [Supported formats](https://github.com/fougue/gmio/wiki/v0.3-Supported-formats)
