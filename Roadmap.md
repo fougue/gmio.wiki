@@ -1,5 +1,5 @@
 # v0.5
-* **3MF** : Add file format support(export only)
+* **AMF** : add import functions
 
 # v0.4
 * **STL** : renamings(improve API consistency) :  
@@ -16,4 +16,4 @@ Current                            |  New
   Provide an utility to import STL solid into a `Poly_Triangulation` object.  
   It can be put in a `TopoDS_Face` object having no geometrical surface.
 
-* **AMF** : Add file format support(export only)
+* **AMF** : add file format support(export only)
