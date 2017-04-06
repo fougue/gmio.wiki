@@ -16,4 +16,4 @@ Benefits:
   * Speed and low-memory footprint  
     In most cases, the user has his own data structures that models a geometry (eg VBO for OpenGL visualization).  
     During import, gmio gives the user the opportunity to directly build the expected result.  
-    Similarly, the user can directly export his data without having firstly to convert them all into another modelling.
+    Similarly, the user can directly export his data without having first to convert them all into another modelling.
