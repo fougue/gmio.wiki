@@ -3,7 +3,7 @@ These functions work on the closest data model possible of each format.
 This way for any format corresponds a specific data model(structures).  
 The import functions build the geometry step-by-step, ie without storing the whole result but only the useful data for each step.  
 gmio's functions rest on other functions(_callbacks_) supplied by the user.  
-The responsability of these _callbacks _is to build the result as the geometry gets imported and reciprocally provide the geometry to be written during the export.  
+The responsability of these _callbacks_ is to build the result as the geometry gets imported and reciprocally provide the geometry to be written during the export.  
 Unlike other similar projects gmio does not rely on any "universal" model of the
 geometry data processed.  
 
