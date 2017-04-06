@@ -10,7 +10,7 @@ geometry data processed.
 
 Benefits:
   * No information loss  
-    A data model is specifically "designed" for each format supported.  
+    A data model is specifically "designed" for each supported format.   
     So it's possible to precisely handle all data being part of a format, which would be difficult with an "universal" model
     
   * Speed and low-memory footprint  
